@@ -15,6 +15,7 @@ export class ProjectManager{
             const project = this._projects[i];
             if(project.id == projectId){
                 this._projects.splice(i, 1);
+                break;
             }
         }
     }
