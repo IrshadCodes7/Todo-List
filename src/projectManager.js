@@ -14,6 +14,9 @@ export class ProjectManager{
         for(let i = 0; i < n; i++){
             const project = this._projects[i];
             if(project.id == projectId){
+                if(!project.todos.isEmpty()){
+                    alert(`${project.name} is not empty`);
+                }
                 this._projects.splice(i, 1);
                 break;
             }
