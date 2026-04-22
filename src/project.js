@@ -16,7 +16,7 @@ export class Project{
     get name(){
         return this._name;
     }
-    deleteTode(todoId){
+    deleteTodo(todoId){
         const n = this.todos.length;
         for(let i = 0; i < n; i++){
             const todo = this.todos[i];
