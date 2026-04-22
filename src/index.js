@@ -1,2 +1,5 @@
 import "./styles.css";
-console.log("connected");
+import {Todo} from "./todo.js";
+import {Project} from "./project.js";
+import { ProjectManager } from "./projectManager.js";
+
