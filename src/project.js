@@ -13,4 +13,14 @@ export class Project{
     get id(){
         return this._id;
     }
+    deleteTode(todoId){
+        const n = this.todos.length;
+        for(let i = 0; i < n; i++){
+            const todo = this.todos[i];
+            if(todo.id == todoId){
+                this.todos.splice(i, 1);
+                break;
+            }
+        }
+    }
 }
