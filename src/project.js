@@ -13,6 +13,9 @@ export class Project{
     get id(){
         return this._id;
     }
+    get name(){
+        return this._name;
+    }
     deleteTode(todoId){
         const n = this.todos.length;
         for(let i = 0; i < n; i++){
