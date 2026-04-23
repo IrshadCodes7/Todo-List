@@ -1,11 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Todo</title>
 </head>
+
 <body>
-    <h1>Connected</h1>
+    <h1>Todo App</h1>
+    <div id="container">
+        <section id="project-container">
+            <!-- Dynamically add projects here -->
+            <button class="project" id="default-project">
+                <p>All Tasks</p>
+            </button>
+
+            <button class="project" id="default-project">
+                <span class="del-project">X</span>
+                <p>Office</p>
+            </button>
+
+            <button id="addNewProject">+</button>
+        </section>
+
+        <section id="date-container">
+            <div id="date">Todo 22 April</div>
+        </section>
+
+        <section id="todo-container">
+            <!-- Example todo -->
+            <div class="todo todoClick" data-id="123">
+                <section class="time">
+                    <p class="show-time">12:00 PM</p>
+                    <input type="time" class="time-input hidden" value="12:00">
+                </section>
+                <section class="task taskClick">
+                    <h2 class="title titleClick">Go sleep is very big task it should show some good</h2>
+                    <p class="discription hidden">very important task do it</p>
+                    <p class="type typeClick">health</p>
+                    <div class="priority-container hidden">
+                        <div id="val-box" class="display-value" style="color: rgb(0,0,255);">1</div>
+                        <input type="range" min="1" max="10" value="1" class="slider">
+                    </div>
+                </section>
+                <section class="utility utilityClick">
+                    <input type="checkbox" class="check checkClick">
+                    <button class="del delClick">&#128465;del</button>
+                </section>
+            </div>
+            
+            <!-- Dynamically add todos here for each project -->
+            <section class="addTask">
+                <button id="addBtn">+</button>
+            </section>
+        </section>
+
+
+    </div>
 </body>
+
 </html>

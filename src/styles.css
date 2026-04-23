@@ -1,3 +1,257 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
 body{
-    background-color: rgb(5, 105, 122);
+    background-color: rgb(3, 71, 83);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+#container {
+    border: 2px solid rgb(58, 66, 168);
+    background-color: lightblue;
+    width: 60vw;
+    height: 90dvh;
+    border-radius: 2%;
+}
+#project-container{
+    height: 25%;
+}
+#date-container{
+    height:10%;
+}
+#todo-container {
+    height: 60%;
+    width: 100%;
+    overflow-y: scroll;
+    position: relative;
+}
+#date{
+    font-size:2rem;
+    font-weight: bold;
+    margin: 0.5em;
+    padding: 0.2em;
+    color:purple;
+}
+
+.todo{
+    display: flex;
+    justify-content:space-around;
+    background-color: rgb(255, 228, 196);
+    padding: 1em;
+}
+.todo:hover{
+    cursor: pointer;
+    filter: brightness(0.9);
+}
+
+/* .todoClick{
+    font-size: larger;
+    flex-direction: column;
+    gap :1em;
+} */
+
+.time{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1em;
+}
+.show-time{
+    font-size: 1.5rem;
+    font-weight:bold;
+    color: rgb(70, 97, 172);
+}
+
+
+/* .taskClick{
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+} */
+.title{
+    width:100%;
+    color: rgb(2, 2, 255);
+    display: -webkit-box;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+/* .titleClick{
+    width: auto;
+    overflow: auto;
+    line-clamp:unset;
+    -webkit-line-clamp:unset;
+} */
+
+.type{
+    color:rgb(212, 16, 238);
+}
+/* .typeClick:hover{
+    cursor:initial;
+} */
+
+
+.utility{
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+/* .utilityClick{
+    flex-direction: column;
+} */
+.check{
+    height: 2rem;
+    width: 2rem;
+}
+.check:hover{
+    cursor: pointer;
+}
+.del{
+    height: 2rem;
+    width: 4rem;
+    background-color: red;
+    border:2px solid black;
+    border-radius:10%;
+}
+.del:hover{
+    filter: brightness(0.9);
+    cursor: pointer;
+}
+/* .delClick{
+    height: 2.5rem;
+    width: 100%;
+    border-radius:0%;
+} */
+
+.priority-container {
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+.slider{
+    width: 100%;
+    appearance: none;
+    width: 100%;
+    height: 12px;
+    border-radius: 6px;
+    /* Gradient background track */
+    background: linear-gradient(to right,bisque,rgb(236, 236, 105),rgb(92, 228, 92),rgb(84, 84, 230),pink,rgb(243, 51, 83));
+    margin: 25px 0;
+}
+
+.time-input{
+    background-color: antiquewhite;
+    border:none;
+    font-size: larger;
+}
+
+
+
+.addTask {
+    display: flex;
+    justify-content: flex-end;
+    position: sticky; /* 1. This acts as the "anchor" for the button */
+    min-height: 6rem;       /* 2. Ensure container has height/width to hold the button */
+    width: auto;
+    bottom: 0;
+}
+
+#addBtn {
+    height: 4em;
+    width: 4em;
+    padding: 0;
+    font-size: 1em;
+    font-weight: bolder;
+    border-radius: 50%;
+    background-color: rgb(19, 124, 124);
+    border: 2px solid blue;
+    
+    /* --- Positioning Logic --- */
+    position: absolute; /*3. Positions relative to .addTask, not the screen*/
+    bottom: 0;      /* 4. Constant distance from bottom of .addTask */
+    right: 0;       /* 5. Constant distance from right of .addTask */
+    z-index: 9999;
+}
+
+
+#addBtn:hover{
+    cursor: pointer;
+    background-color: aquamarine;
+}
+
+/* Adding CSS for projects */
+
+#poject-container{
+    display: flex;
+    flex-wrap: wrap;
+    gap:2rem;
+}
+
+.project{
+    height: 4rem;
+    width: 6rem;
+    padding:0.2rem;
+    font-size: large;
+    text-overflow:ellipsis;
+    overflow: hidden;
+    line-clamp: 2;
+    white-space: nowrap;
+    background-color: rgb(75, 121, 98);
+    border-radius: 10%;
+    border:2px solid green;
+    margin: 1rem;
+    position: relative;
+}
+.project:hover{
+    filter: brightness(0.9);
+    cursor: pointer;
+}
+.del-project{
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: rgb(230, 45, 45);
+    color: white;
+    font-weight: bold;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.8rem;
+    z-index: 1;
+}
+.project:hover .del-project{
+    display: flex;
+}
+#addNewProject{
+    border-radius: 50%;
+    background-color: blanchedalmond;
+    font-size: larger;
+    height: 4rem;
+    width: 4rem;
+    border: 2px solid burlywood;
+}
+#addNewProject:hover{
+    cursor: pointer;
+    filter: brightness(0.9);
+}
+
+.hidden{
+    display: none;
 }
