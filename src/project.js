@@ -1,5 +1,5 @@
 export class Project{
-    constructor(name){
+    constructor(name="Add name"){
         this._name = name;
         this._todos = [];
         this._id = crypto.randomUUID();

@@ -1,11 +1,12 @@
 export class Todo{
-    constructor(title, description, dueTime, priority){
+    constructor(title="Add your title", description="Add description", dueTime="", priority=5,project){
         this._title = title;
         this._description = description;
         this._dueTime = dueTime;
         this._priority = priority;
         this._isCompleted = false;
         this._id = crypto.randomUUID();
+        this._project = project;
     }
     
     set title(value){
@@ -44,5 +45,8 @@ export class Todo{
     }
     get id(){
         return this._id;
+    }
+    get project(){
+        return this._project;
     }
 }
