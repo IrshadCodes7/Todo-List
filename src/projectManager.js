@@ -14,7 +14,7 @@ class ProjectManager {
         for (let i = 0; i < n; i++) {
             const project = this._projects[i];
             if (project.id == projectId) {
-                if (!project.todos.length > 0) {
+                if (project.todos.length > 0) {
                     alert(`${project.name} is not empty`);
                     return;
                 }
