@@ -1,6 +1,9 @@
-export function renderTodo(todo, todoContainer) {
+export function renderTodo(todos, todoContainer) {
     if (!todoContainer) return;
-    const html = `
+    todoContainer.innerHTML = "";
+    todos.forEach(todo => {
+        console.log("render");
+         todoContainer.innerHTML  += `
             <div class="todo" data-id=${todo.id}>
                 <section class="time">
                     <p class="show-time">12:00 PM</p>
@@ -21,5 +24,5 @@ export function renderTodo(todo, todoContainer) {
                 </section>
             </div>
             `
-    todoContainer.insertAdjacentHTML('afterbegin',html);
+    })
 }
