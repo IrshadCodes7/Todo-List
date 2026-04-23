@@ -51,11 +51,11 @@ body{
     filter: brightness(0.9);
 }
 
-/* .todoClick{
+.todoClick{
     font-size: larger;
     flex-direction: column;
     gap :1em;
-} */
+}
 
 .time{
     display: flex;
@@ -70,11 +70,12 @@ body{
 }
 
 
-/* .taskClick{
+.taskClick{
     display: flex;
     flex-direction: column;
     gap: 1em;
-} */
+}
+
 .title{
     width:100%;
     color: rgb(2, 2, 255);
@@ -84,19 +85,19 @@ body{
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
-/* .titleClick{
+.titleClick{
     width: auto;
     overflow: auto;
     line-clamp:unset;
     -webkit-line-clamp:unset;
-} */
+}
 
 .type{
     color:rgb(212, 16, 238);
 }
-/* .typeClick:hover{
+.typeClick:hover{
     cursor:initial;
-} */
+}
 
 
 .utility{
@@ -107,9 +108,9 @@ body{
 
 }
 
-/* .utilityClick{
+.utilityClick{
     flex-direction: column;
-} */
+}
 .check{
     height: 2rem;
     width: 2rem;
@@ -128,11 +129,11 @@ body{
     filter: brightness(0.9);
     cursor: pointer;
 }
-/* .delClick{
+.delClick{
     height: 2.5rem;
     width: 100%;
     border-radius:0%;
-} */
+}
 
 .priority-container {
     border-radius: 15px;
