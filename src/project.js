@@ -16,12 +16,15 @@ export class Project{
     get name(){
         return this._name;
     }
+    set name(name){
+        this._name = name;
+    }
     deleteTodo(todoId){
         const n = this.todos.length;
         for(let i = 0; i < n; i++){
-            const todo = this.todos[i];
-            if(todo.id == todoId){
-                this.todos.splice(i, 1);
+            const todo = this._todos[i];
+            if(todo._id == todoId){
+                this._todos.splice(i, 1);
                 break;
             }
         }
