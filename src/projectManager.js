@@ -1,4 +1,4 @@
-export class ProjectManager{
+class ProjectManager{
     constructor(){
         this._projects = [];
     }
@@ -23,3 +23,6 @@ export class ProjectManager{
         }
     }
 }
+
+export const projectManager = new ProjectManager();
+
