@@ -1,4 +1,4 @@
-export function renderTodo(todos, todoContainer) {
+export function renderTodos(todos, todoContainer) {
     if (!todoContainer) return;
     todoContainer.innerHTML = "";
     todos.forEach(todo => {
