@@ -1,4 +1,4 @@
-import {renderProjects} from "./renderProject.js";
+import {renderProjects} from "./renderProjects.js";
 import { projectManager } from "./projectManager.js";
 const projectContainer = document.getElementById("project-container");
 
