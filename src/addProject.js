@@ -1,10 +1,14 @@
 import {Project} from "./project.js";
-import {renderProject} from "./renderProject.js";
+import {renderProjects} from "./renderProjects.js";
 import { projectManager } from "./projectManager.js";
-document.getElementById("addNewProject").addEventListener('click',e=>{
-    
-    const projectContainer = document.getElementById("project-container");
-    const project = new Project();
-    projectManager.addNewProject(project);
-    renderProject(project,projectContainer);
-})
+
+const projectContainer = document.getElementById("project-container");
+
+projectContainer.addEventListener('click', e => {
+    // Check if the clicked element (or its parent) is the "Add" button
+    if (e.target.id === "addNewProject") {
+        const project = new Project();
+        projectManager.addNewProject(project);
+        renderProjects(projectManager.projects, projectContainer);
+    }
+});
