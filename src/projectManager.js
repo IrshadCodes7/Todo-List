@@ -1,3 +1,4 @@
+import { Project } from "./project.js";
 class ProjectManager {
     constructor() {
         this._projects = [];
@@ -7,6 +8,15 @@ class ProjectManager {
     }
     get projects() {
         return this._projects;
+    }
+    getProject(id){
+        const n = this._projects.length;
+        for(let i = 0; i < n; i++){
+            const project = this._projects[i];
+            if(project.id == id){
+                return project;
+            }
+        }
     }
 
     deleteProject(projectId) {
@@ -33,6 +43,8 @@ class ProjectManager {
         }
     }
 }
-
-export const projectManager = new ProjectManager();
+const project = new Project("Tasks");
+const projectManager = new ProjectManager();
+projectManager.addNewProject(project);
+export {projectManager}
 
