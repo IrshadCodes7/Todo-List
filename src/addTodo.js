@@ -1,7 +1,11 @@
 import {Todo} from "./todo.js"
+import { latestProject } from "./getLatestClickedProject.js";
+import { renderTodos } from "./renderTodos.js";
+
+
 document.querySelector("#addBtn").addEventListener('click',e=>{
-    alert("add todo")
-    // const project = getProject();
-    const todo =  new Todo(project.name);
-    project.addNewtodo(todo);
+    const todo =  new Todo();
+    todo.project = latestProject.name;
+    latestProject.addNewTodo(todo);
+    renderTodos(latestProject.todos,document.getElementById("todo-container"));
 })
