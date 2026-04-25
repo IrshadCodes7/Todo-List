@@ -29,4 +29,13 @@ export class Project{
             }
         }
     }
+    getTodo(todoId){
+        const n = this._todos.length;
+        for(let i = 0; i < n; i++){
+            const todo = this._todos[i];
+            if(todo.id == todoId){
+                return todo;
+            }
+        }
+    }
 }
