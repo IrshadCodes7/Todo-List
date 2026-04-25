@@ -2,8 +2,9 @@ export function renderTodos(todos, todoContainer) {
     if (!todoContainer) return;
     todoContainer.innerHTML = "";
     todos.forEach(todo => {
+         const completed = todo.isCompleted ? 'completed' : '';
          todoContainer.innerHTML  += `
-            <div class="todo" data-id=${todo.id}>
+            <div class="todo ${completed}" data-id=${todo.id}>
                 <section class="time">
                     <p class="show-time">12:00 PM</p>
                     <input type="time" class="time-input hidden" value="12:00">
