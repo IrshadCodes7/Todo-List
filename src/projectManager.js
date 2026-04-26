@@ -1,4 +1,5 @@
 import { Project } from "./project.js";
+import { addStoredProjects } from "./storage.js";
 class ProjectManager {
     constructor() {
         this._projects = [];
@@ -43,8 +44,12 @@ class ProjectManager {
         }
     }
 }
-const project = new Project("Tasks");
+
 const projectManager = new ProjectManager();
+addStoredProjects();
+if(projectManager.projects.length < 1){
+const project = new Project("Tasks");
 projectManager.addNewProject(project);
+}
 export {projectManager}
 
