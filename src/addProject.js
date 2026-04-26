@@ -1,7 +1,7 @@
 import {Project} from "./project.js";
 import {renderProjects} from "./renderProjects.js";
 import { projectManager } from "./projectManager.js";
-
+import { saveProjects } from "./storage.js";
 const projectContainer = document.getElementById("project-container");
 
 projectContainer.addEventListener('click', e => {
@@ -9,6 +9,7 @@ projectContainer.addEventListener('click', e => {
     if (e.target.id === "addNewProject") {
         const project = new Project();
         projectManager.addNewProject(project);
-        renderProjects(projectManager.projects, projectContainer);
+        saveProjects();
+        renderProjects();
     }
 });
