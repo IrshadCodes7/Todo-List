@@ -1,6 +1,6 @@
 import { latestProject } from "./getLatestClickedProject.js";
 import { renderTodos } from "./renderTodos.js";
-
+import {saveProjects} from "./storage.js"
 const todoContainer = document.getElementById('todo-container');
 
 todoContainer.addEventListener('click',e=>{
@@ -9,6 +9,7 @@ todoContainer.addEventListener('click',e=>{
         const todoId = e.target.closest('.todo').dataset.id;
         const project = latestProject;
         project.deleteTodo(todoId);
-        renderTodos(project.todos,todoContainer);
+        saveProjects();
+        renderTodos();
     }
 })
