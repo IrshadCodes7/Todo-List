@@ -1,4 +1,5 @@
 import {projectManager} from "./projectManager.js";
+import { renderTodos } from "./renderTodos.js";
 
 const projectContainer = document.getElementById('project-container');
 projectContainer.addEventListener('dblclick', e => {
@@ -27,6 +28,8 @@ projectContainer.addEventListener('dblclick', e => {
         const newName = input.value.trim() || oldName;
         nameParagraph.innerText = newName;
         projectManager.updateName(projectCard.dataset.id, newName);
+        const todos = projectManager.getProject(projectCard.dataset.id).todos;
+        updateProjectNameInTodos(newName,todos);
     };
 
     // 4. Handle Save/Cancel
@@ -38,4 +41,9 @@ projectContainer.addEventListener('dblclick', e => {
     input.addEventListener('blur', ()=>save());
 });
 
-
+function updateProjectNameInTodos(name,todos){
+    todos.forEach(todo=>{
+        todo.projectName = name;
+    });
+    renderTodos();
+}
