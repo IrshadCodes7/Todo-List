@@ -8,7 +8,10 @@ todoContainer.addEventListener('change',(e)=>{
         const todoId = todoCard.dataset.id;
         const project = latestProject;
         const todo = project.getTodo(todoId);
-        todo.isCompleted = true;
-        todoCard.classList.toggle('completed');
+        //update todo data object
+        todo.isCompleted = e.target.checked;
+
+        //update UI
+        todoCard.classList.toggle('completed',e.target.checked);
     }
 })
