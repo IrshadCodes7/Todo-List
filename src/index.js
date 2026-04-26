@@ -2,20 +2,24 @@ import "./styles.css";
 //Logic Modules
 import {Todo} from "./todo.js";
 import {Project} from "./project.js";
-import { ProjectManager } from "./projectManager.js";
+import { projectManager } from "./projectManager.js";
+
 //UI Modules
-import { renderTodo } from "./renderTodo.js";
+import { renderTodos } from "./renderTodos.js";
 import { doubleClickTodo } from "./doubleClickTodo.js";
+import {latestProject} from "./getLatestClickedProject.js"
+//Storage Module
+import {addStoredProjects,saveProjects} from './storage.js';
 //Independent module
 import "./addTodo.js";
 import "./addProject.js";
-
-const todo1 = new Todo("Drink Water","This is very healty activity","12:40 PM",5,"health");
-const todo2 = new Todo("Do code","This is very healty activity","12:40 PM",5,"health");
-
-renderTodo(todo1,document.getElementById("todo-container"));
-renderTodo(todo2,document.getElementById("todo-container"));
-
-
+import "./doubleClickProject.js"
+import "./deleteProject.js"
+import "./delTodo.js"
+import { renderProjects } from "./renderProjects.js";
+import "./showDate.js";
+import "./checkbox.js";
 
 
+renderProjects();
+renderTodos();

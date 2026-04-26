@@ -11,13 +11,14 @@ body{
     align-items: center;
     justify-content: center;
     margin-top: 1rem;
+    overflow: hidden;
 }
 
 #container {
     border: 2px solid rgb(58, 66, 168);
     background-color: lightblue;
     width: 60vw;
-    height: 90dvh;
+    height: 85dvh;
     border-radius: 2%;
 }
 #project-container{
@@ -57,6 +58,15 @@ body{
     gap :1em;
 }
 
+/* when checkbox is clicked */
+.todo.completed {
+    opacity: 0.6;
+}
+.todo.completed p,
+.todo.completed h2 {
+    text-decoration: line-through;
+}
+
 .time{
     display: flex;
     justify-content: center;
@@ -91,6 +101,28 @@ body{
     line-clamp:unset;
     -webkit-line-clamp:unset;
 }
+/* editing tite */
+.edit-title-input {
+    background: transparent;
+    border: 1px solid #fff;
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    width: 90%;
+    outline: none;
+}
+
+/*editing discription*/
+.edit-description-input {
+    background: transparent;
+    border: 1px solid #fff;
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    width: 90%;
+    outline: none;
+}
+
 
 .type{
     color:rgb(212, 16, 238);
@@ -141,6 +173,7 @@ body{
     text-align: center;
   }
 .slider{
+    cursor: grab;
     width: 100%;
     appearance: none;
     width: 100%;
@@ -149,6 +182,9 @@ body{
     /* Gradient background track */
     background: linear-gradient(to right,bisque,rgb(236, 236, 105),rgb(92, 228, 92),rgb(84, 84, 230),pink,rgb(243, 51, 83));
     margin: 25px 0;
+}
+.slider:active{
+    cursor:grabbing;
 }
 
 .time-input{
@@ -177,11 +213,6 @@ body{
     border-radius: 50%;
     background-color: rgb(19, 124, 124);
     border: 2px solid blue;
-    
-    /* --- Positioning Logic --- */
-    position: absolute; /*3. Positions relative to .addTask, not the screen*/
-    bottom: 0;      /* 4. Constant distance from bottom of .addTask */
-    right: 0;       /* 5. Constant distance from right of .addTask */
     z-index: 9999;
 }
 
@@ -252,6 +283,21 @@ body{
     cursor: pointer;
     filter: brightness(0.9);
 }
+.latest-project{
+    filter: brightness(1.1);
+    border: 2px solid black;
+}
+
+.edit-input {
+    background: transparent;
+    border: 1px solid #fff;
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    width: 90%;
+    outline: none;
+}
+
 
 .hidden{
     display: none;
