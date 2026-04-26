@@ -1,4 +1,8 @@
-export function renderProjects(projects, projectContainer) {
+import { projectManager } from "./projectManager.js";
+
+const projectContainer = document.getElementById("project-container")
+export function renderProjects() {
+    const projects = projectManager.projects;
     if (!projectContainer || !projects) return;
     const n = projects.length;
     const project = projects[0];
@@ -15,5 +19,5 @@ export function renderProjects(projects, projectContainer) {
             </button>`;
     }
     projectContainer.innerHTML += `<button id="addNewProject">+</button>`;
+    document.getElementById('default-project').classList.add("latest-project")
 }
-
