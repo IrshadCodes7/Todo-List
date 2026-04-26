@@ -1,3 +1,5 @@
+import { parse } from "date-fns";
+
 export class Project{
     constructor(name="Add name"){
         this._name = name;
@@ -37,5 +39,12 @@ export class Project{
                 return todo;
             }
         }
+    }
+    getTodosSortedByTime(){
+        return this._todos.sort((a,b)=>{
+            const timeA = parse(a._dueTime,'HH:mm',new Date());
+            const timeB = parse(b._dueTime,'HH:mm',new Date());
+            return timeA-timeB;
+        });
     }
 }
